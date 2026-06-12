@@ -1,0 +1,6 @@
+{
+  "name": "澡堂工作者儀表板",
+  "description": "採用簡潔日式昭和復古風格設計的澡堂工作者(Freelancer)儀表板。提供大門來客快速登記、入浴分佈與盥洗用品卡片統計、最近活動流水帳、來訪賓客專案及結帳款項任務管理，支援個人檔案用印儲存。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

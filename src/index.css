@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-showa-navy: #1A2F4B;
+  --color-showa-navy-light: #2B4365;
+  --color-showa-crimson: #8B3E2F;
+  --color-showa-crimson-light: #A54F3F;
+  --color-showa-cream: #F4F1EA;
+  --color-showa-paper: #FFFFFF;
+  --color-showa-wood: #BFA985;
+  --color-showa-wood-light: #E5DFC9;
+  --color-showa-wood-dark: #6C543A;
+  --color-showa-tile: #E3ECEB;
+  --color-showa-tile-dark: #9BB2B0;
+  
+  --font-serif: "Noto Serif TC", Georgia, serif;
+  --font-sans: "Noto Sans TC", sans-serif;
+}
+
+/* Custom retro styling hooks & Editorial Aesthetic */
+body {
+  background-color: var(--color-showa-cream);
+  font-family: var(--font-sans);
+  color: #2D2926;
+}
+
+/* Showa Grid tile retro patterns */
+.tile-pattern {
+  background-color: var(--color-showa-tile);
+  background-image: radial-gradient(circle, rgba(255,255,255,0.7) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Showa custom scrollbar style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-showa-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-showa-wood);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-showa-wood-dark);
+}
+
+/* Elegant wood grid border */
+.wood-border {
+  border: 4px double var(--color-showa-wood-dark);
+}
+
+/* Vintage stamp-like effect */
+.stamp {
+  border: 2px dashed var(--color-showa-crimson);
+  color: var(--color-showa-crimson);
+  font-family: var(--font-serif);
+  font-weight: 900;
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+}

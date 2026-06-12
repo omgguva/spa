@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global safety net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions for validation
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // 2. Projects Collection Rules
+    match /projects/{projectId} {
+      allow read: if true; // Public list and get for simplicity of a freelancer device
+      allow delete: if isValidId(projectId);
+      allow create: if isValidId(projectId) 
+        && incoming().clientName is string && incoming().clientName.size() <= 100
+        && incoming().gender in ['male', 'female']
+        && incoming().hasToiletries is bool
+        && incoming().date is string && incoming().date.size() == 10;
+        
+      allow update: if isValidId(projectId)
+        && incoming().clientName is string && incoming().clientName.size() <= 100
+        && incoming().gender in ['male', 'female']
+        && incoming().hasToiletries is bool
+        && incoming().date is string && incoming().date.size() == 10;
+    }
+
+    // 3. Tasks Collection Rules
+    match /tasks/{taskId} {
+      allow read: if true;
+      allow delete: if isValidId(taskId);
+      allow create: if isValidId(taskId)
+        && incoming().clientName is string && incoming().clientName.size() <= 100
+        && incoming().status in ['unpaid', 'completed']
+        && incoming().dueDate is string && incoming().dueDate.size() == 10;
+        
+      allow update: if isValidId(taskId)
+        && incoming().clientName is string && incoming().clientName.size() <= 100
+        && incoming().status in ['unpaid', 'completed']
+        && incoming().dueDate is string && incoming().dueDate.size() == 10;
+    }
+
+    // 4. Profile Collection Rules
+    match /profile/{profileId} {
+      allow read: if true;
+      allow write: if isValidId(profileId)
+        && incoming().freelancerName is string && incoming().freelancerName.size() <= 100
+        && incoming().bathhouseName is string && incoming().bathhouseName.size() <= 100
+        && incoming().role is string && incoming().role.size() <= 100;
+    }
+
+    // 5. Activities Collection Rules
+    match /activities/{activityId} {
+      allow read: if true;
+      allow delete: if isValidId(activityId);
+      allow create: if isValidId(activityId)
+        && incoming().type is string && incoming().type.size() <= 50
+        && incoming().text is string && incoming().text.size() <= 200;
+    }
+  }
+}

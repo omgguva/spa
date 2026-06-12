@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "Bathing session or customer project detail",
+      "type": "object",
+      "properties": {
+        "clientName": {
+          "type": "string",
+          "description": "Name of the customer"
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female"],
+          "description": "Gender of the customer"
+        },
+        "hasToiletries": {
+          "type": "boolean",
+          "description": "Whether the customer purchased toiletries"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of the project or visit"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when record was created"
+        }
+      },
+      "required": ["clientName", "gender", "hasToiletries", "date"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Payment task or checklist item",
+      "type": "object",
+      "properties": {
+        "clientName": {
+          "type": "string",
+          "description": "Name of the customer associated with the task"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unpaid", "completed"],
+          "description": "Payment checkout status"
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Due date of checkout"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when task was created"
+        }
+      },
+      "required": ["clientName", "status", "dueDate"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Freelancer bathhouse worker profile details",
+      "type": "object",
+      "properties": {
+        "freelancerName": {
+          "type": "string",
+          "description": "Name of the freelancer worker"
+        },
+        "bathhouseName": {
+          "type": "string",
+          "description": "Name of the bathhouse"
+        },
+        "role": {
+          "type": "string",
+          "description": "Role of the worker"
+        },
+        "shiftTime": {
+          "type": "string",
+          "description": "Shift hours details"
+        },
+        "bio": {
+          "type": "string",
+          "description": "Brief biography or summary"
+        }
+      },
+      "required": ["freelancerName", "bathhouseName", "role"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Log of recent activities",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Type of activity (e.g. project, task, profile)"
+        },
+        "text": {
+          "type": "string",
+          "description": "Descriptive text of the activity log"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when this log was recorded"
+        }
+      },
+      "required": ["type", "text"]
+    }
+  },
+  "firestore": {
+    "projects/{projectId}": {
+      "schema": "Project",
+      "description": "Saves bath projects and customer details"
+    },
+    "tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Saves billing and payment task entries"
+    },
+    "profile/{profileId}": {
+      "schema": "Profile",
+      "description": "Saves individual user profile data"
+    },
+    "activities/{activityId}": {
+      "schema": "ActivityLog",
+      "description": "Saves automated activity logs"
+    }
+  }
+}
